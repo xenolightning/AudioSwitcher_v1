@@ -14,7 +14,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using AudioSwitcher.AudioApi;
 using AudioSwitcher.AudioApi.Observables;
-using FortyOne.AudioSwitcher.AudioSwitcherService;
 using FortyOne.AudioSwitcher.Configuration;
 using FortyOne.AudioSwitcher.Helpers;
 using FortyOne.AudioSwitcher.HotKeyData;
@@ -24,11 +23,6 @@ namespace FortyOne.AudioSwitcher
 {
     public partial class AudioSwitcher : Form
     {
-        /// <summary>
-        ///     EASTER EGG! SHHH!
-        /// </summary>
-        private readonly Keys[] KONAMI_CODE = { Keys.Up, Keys.Up, Keys.Down, Keys.Down, Keys.Left, Keys.Right, Keys.Left, Keys.Right, Keys.B, Keys.A };
-
         private static AudioSwitcher _instance;
         private readonly Icon _originalTrayIcon;
 
@@ -47,21 +41,10 @@ namespace FortyOne.AudioSwitcher
             {DeviceIcon.Unknown, "3020"}
         };
 
-        private readonly string[] YOUTUBE_VIDEOS =
-        {
-            "http://www.youtube.com/watch?v=QJO3ROT-A4E",
-            "http://www.youtube.com/watch?v=fWNaR-rxAic",
-            "http://www.youtube.com/watch?v=X2WH8mHJnhM",
-            "http://www.youtube.com/watch?v=dQw4w9WgXcQ",
-            "http://www.youtube.com/watch?v=2Z4m4lnjxkY"
-        };
-
         private DeviceState _deviceStateFilter = DeviceState.Active;
         private bool _doubleClickHappened;
         private bool _firstStart = true;
-        private int _konamiIndex = 0;
-        private AudioSwitcherVersionInfo _retrievedVersion;
-        private bool _updateAvailable;
+        private readonly OsdNotificationForm _osdNotification;
         public bool DisableHotKeyFunction = false;
 
         public AudioSwitcher()
@@ -83,6 +66,7 @@ namespace FortyOne.AudioSwitcher
             lblCopyright.Text = AssemblyCopyright;
 
             _originalTrayIcon = new Icon(notifyIcon1.Icon, 32, 32);
+            _osdNotification = new OsdNotificationForm();
 
             LoadSettings();
 
@@ -90,9 +74,6 @@ namespace FortyOne.AudioSwitcher
 
             HotKeyManager.HotKeyPressed += HotKeyManager_HotKeyPressed;
             hotKeyBindingSource.DataSource = HotKeyManager.HotKeys;
-
-            //Heartbeat
-            Task.Factory.StartNew(CheckForNewVersion);
 
             MinimizeFootprint();
         }
@@ -271,49 +252,6 @@ namespace FortyOne.AudioSwitcher
             }));
         }
 
-        private void CheckForNewVersion()
-        {
-            statusLabelUpdate.Visible = false;
-
-            using (var client = ConnectionHelper.GetAudioSwitcherProxy())
-            {
-                if (client == null)
-                    return;
-
-                _retrievedVersion = client.GetUpdateInfo(AssemblyVersion);
-
-                if (_retrievedVersion != null && !string.IsNullOrEmpty(_retrievedVersion.URL))
-                {
-                    _updateAvailable = true;
-                    statusLabelUpdate.Visible = true;
-                    statusLabelUpdate.ToolTipText = "New Version Available - " + _retrievedVersion.VersionInfo;
-
-                    BeginInvoke(new Action(RefreshNotifyIconItems));
-
-                    if (Program.Settings.UpdateNotificationsEnabled)
-                        ShowUpdateNotification(_retrievedVersion);
-                }
-            }
-        }
-
-        private void ShowUpdateNotification(AudioSwitcherVersionInfo retrievedVersion)
-        {
-            if (InvokeRequired)
-            {
-                BeginInvoke(new Action(() => ShowUpdateNotification(retrievedVersion)));
-                return;
-            }
-
-            notifyIcon1.BalloonTipText = "Click here to update to " + retrievedVersion.VersionInfo;
-            notifyIcon1.BalloonTipTitle = "Audio Switcher Update";
-            notifyIcon1.BalloonTipClicked += (s, e) =>
-            {
-                ShowUpdateForm();
-            };
-
-            notifyIcon1.ShowBalloonTip(3000);
-        }
-
         private void Form1_Load(object sender, EventArgs e)
         {
 #if DEBUG
@@ -347,11 +285,6 @@ namespace FortyOne.AudioSwitcher
             }
 
             base.SetVisibleCore(value);
-        }
-
-        private static void Donate()
-        {
-            Process.Start("https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=Q9TDQPY4B369A");
         }
 
         private void mnuFavouritePlaybackDevice_Click(object sender, EventArgs e)
@@ -492,29 +425,6 @@ namespace FortyOne.AudioSwitcher
             throw new Exception("Fail Message");
         }
 
-        private void AudioSwitcher_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == KONAMI_CODE[_konamiIndex])
-            {
-                if (_konamiIndex == KONAMI_CODE.Length - 1)
-                {
-                    _konamiIndex = 0;
-
-                    var rand = new Random();
-                    var index = rand.Next(YOUTUBE_VIDEOS.Length);
-                    Process.Start(YOUTUBE_VIDEOS[index]);
-                }
-                else
-                {
-                    ++_konamiIndex;
-                }
-            }
-            else
-            {
-                _konamiIndex = 0;
-            }
-        }
-
         private void listBoxPlayback_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
         {
             RefreshPlaybackDropDownButton();
@@ -523,26 +433,6 @@ namespace FortyOne.AudioSwitcher
         private void listBoxRecording_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
         {
             RefreshRecordingDropDownButton();
-        }
-
-        private void btnCheckUpdate_Click(object sender, EventArgs e)
-        {
-            using (var client = ConnectionHelper.GetAudioSwitcherProxy())
-            {
-                if (client == null)
-                    return;
-
-                var vi = client.GetUpdateInfo(AssemblyVersion);
-                if (vi != null && !string.IsNullOrEmpty(vi.URL))
-                {
-                    var udf = new UpdateForm(vi);
-                    udf.ShowDialog(this);
-                }
-                else
-                {
-                    MessageBox.Show(this, "You have the latest version!");
-                }
-            }
         }
 
         private void setHotKeyToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -590,11 +480,6 @@ namespace FortyOne.AudioSwitcher
         private void memoryCleaner_Tick(object sender, EventArgs e)
         {
             MinimizeFootprint();
-        }
-
-        private void linkLabel1_Click(object sender, EventArgs e)
-        {
-            Process.Start("http://services.audioswit.ch/versions/");
         }
 
         private void mnuSetPlaybackStartupDevice_Click(object sender, EventArgs e)
@@ -766,12 +651,12 @@ namespace FortyOne.AudioSwitcher
             chkDisableHotKeys.Checked = Program.Settings.DisableHotKeys;
             chkQuickSwitch.Checked = Program.Settings.EnableQuickSwitch;
             chkDualSwitchMode.Checked = Program.Settings.DualSwitchMode;
-            chkNotifyUpdates.Checked = Program.Settings.UpdateNotificationsEnabled;
 
             chkShowDiabledDevices.Checked = Program.Settings.ShowDisabledDevices;
 	        chkShowUnknownDevicesInHotkeyList.Checked = Program.Settings.ShowUnknownDevicesInHotkeyList;
             chkShowDisconnectedDevices.Checked = Program.Settings.ShowDisconnectedDevices;
             chkShowDPDeviceIconInTray.Checked = Program.Settings.ShowDPDeviceIconInTray;
+            chkShowOsdNotification.Checked = Program.Settings.ShowOsdNotification;
 
             Width = Program.Settings.WindowWidth;
             Height = Program.Settings.WindowHeight;
@@ -1101,10 +986,6 @@ namespace FortyOne.AudioSwitcher
                 notifyIconStrip.Items.Add(new ToolStripSeparator());
 
             notifyIconStrip.Items.Add(preferencesToolStripMenuItem);
-
-            if (_updateAvailable)
-                notifyIconStrip.Items.Add(updateAvailableToolStripMenuItem);
-
             notifyIconStrip.Items.Add(exitToolStripMenuItem);
 
             var defaultDevice = AudioDeviceManager.Controller.DefaultPlaybackDevice;
@@ -1299,7 +1180,24 @@ namespace FortyOne.AudioSwitcher
 
                 if (Program.Settings.DualSwitchMode)
                     await hk.Device.SetAsDefaultCommunicationsAsync();
+
+                // Show on-screen notification if enabled
+                if (Program.Settings.ShowOsdNotification)
+                {
+                    ShowOsdNotification(hk.Device.FullName, hk.Device.IsPlaybackDevice);
+                }
             }
+        }
+
+        private void ShowOsdNotification(string deviceName, bool isPlayback)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(() => ShowOsdNotification(deviceName, isPlayback)));
+                return;
+            }
+
+            _osdNotification.ShowNotification(deviceName, isPlayback);
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
@@ -1376,31 +1274,6 @@ namespace FortyOne.AudioSwitcher
             Program.Settings.WindowHeight = Height;
         }
 
-        private void statusLabelUpdate_Click(object sender, EventArgs e)
-        {
-            ShowUpdateForm();
-        }
-
-        private void ShowUpdateForm(bool topMost = false)
-        {
-            if (_retrievedVersion == null)
-                return;
-
-            var udf = new UpdateForm(_retrievedVersion);
-            udf.TopMost = topMost;
-            udf.ShowDialog(this);
-        }
-
-        private void statusLabelDonate_Click(object sender, EventArgs e)
-        {
-            Donate();
-        }
-
-        private void updateAvailableToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowUpdateForm(true);
-        }
-
         private void pictureBox2_Click(object sender, EventArgs e)
         {
             Process.Start("https://www.twitter.com/xenolightning");
@@ -1409,11 +1282,6 @@ namespace FortyOne.AudioSwitcher
         private void pictureBox1_Click_1(object sender, EventArgs e)
         {
             Process.Start("https://github.com/xenolightning/AudioSwitcher_v1");
-        }
-
-        private void chkNotifyUpdates_CheckedChanged(object sender, EventArgs e)
-        {
-            Program.Settings.UpdateNotificationsEnabled = chkNotifyUpdates.Checked;
         }
 
         private void twitterLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -1478,5 +1346,10 @@ namespace FortyOne.AudioSwitcher
 				}));
 			}
 		}
+
+        private void chkShowOsdNotification_CheckedChanged(object sender, EventArgs e)
+        {
+            Program.Settings.ShowOsdNotification = chkShowOsdNotification.Checked;
+        }
 	}
 }

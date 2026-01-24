@@ -62,9 +62,8 @@
 			this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
 			this.tapSettings = new System.Windows.Forms.TabPage();
 			this.chkShowUnknownDevicesInHotkeyList = new System.Windows.Forms.CheckBox();
-			this.chkNotifyUpdates = new System.Windows.Forms.CheckBox();
+			this.chkShowOsdNotification = new System.Windows.Forms.CheckBox();
 			this.chkShowDPDeviceIconInTray = new System.Windows.Forms.CheckBox();
-			this.btnCheckUpdate = new System.Windows.Forms.Button();
 			this.chkShowDisconnectedDevices = new System.Windows.Forms.CheckBox();
 			this.chkShowDiabledDevices = new System.Windows.Forms.CheckBox();
 			this.chkCloseToTray = new System.Windows.Forms.CheckBox();
@@ -401,9 +400,8 @@
 			// tapSettings
 			// 
 			this.tapSettings.Controls.Add(this.chkShowUnknownDevicesInHotkeyList);
-			this.tapSettings.Controls.Add(this.chkNotifyUpdates);
+			this.tapSettings.Controls.Add(this.chkShowOsdNotification);
 			this.tapSettings.Controls.Add(this.chkShowDPDeviceIconInTray);
-			this.tapSettings.Controls.Add(this.btnCheckUpdate);
 			this.tapSettings.Controls.Add(this.chkShowDisconnectedDevices);
 			this.tapSettings.Controls.Add(this.chkShowDiabledDevices);
 			this.tapSettings.Controls.Add(this.chkCloseToTray);
@@ -432,19 +430,20 @@
 			this.chkShowUnknownDevicesInHotkeyList.Text = "Show Unknown Devices In Hotkey List";
 			this.chkShowUnknownDevicesInHotkeyList.UseVisualStyleBackColor = true;
 			this.chkShowUnknownDevicesInHotkeyList.CheckedChanged += new System.EventHandler(this.chkShowUnknownDevicesInHotkeyList_CheckedChanged);
-			// 
-			// chkNotifyUpdates
-			// 
-			this.chkNotifyUpdates.AutoSize = true;
-			this.chkNotifyUpdates.Location = new System.Drawing.Point(14, 246);
-			this.chkNotifyUpdates.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-			this.chkNotifyUpdates.Name = "chkNotifyUpdates";
-			this.chkNotifyUpdates.Size = new System.Drawing.Size(174, 17);
-			this.chkNotifyUpdates.TabIndex = 15;
-			this.chkNotifyUpdates.Text = "Tell me when there\'s an update";
-			this.chkNotifyUpdates.UseVisualStyleBackColor = true;
-			this.chkNotifyUpdates.CheckedChanged += new System.EventHandler(this.chkNotifyUpdates_CheckedChanged);
-			// 
+			//
+			// chkShowOsdNotification
+			//
+			this.chkShowOsdNotification.AutoSize = true;
+			this.chkShowOsdNotification.Location = new System.Drawing.Point(14, 246);
+			this.chkShowOsdNotification.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+			this.chkShowOsdNotification.Name = "chkShowOsdNotification";
+			this.chkShowOsdNotification.Size = new System.Drawing.Size(209, 17);
+			this.chkShowOsdNotification.TabIndex = 17;
+			this.chkShowOsdNotification.Text = "Show notification when switching";
+			this.toolTip1.SetToolTip(this.chkShowOsdNotification, "Display a brief on-screen notification when audio device is switched via hotkey");
+			this.chkShowOsdNotification.UseVisualStyleBackColor = true;
+			this.chkShowOsdNotification.CheckedChanged += new System.EventHandler(this.chkShowOsdNotification_CheckedChanged);
+			//
 			// chkShowDPDeviceIconInTray
 			// 
 			this.chkShowDPDeviceIconInTray.AutoSize = true;
@@ -456,19 +455,7 @@
 			this.chkShowDPDeviceIconInTray.Text = "Show Default Playback Device icon in tray";
 			this.chkShowDPDeviceIconInTray.UseVisualStyleBackColor = true;
 			this.chkShowDPDeviceIconInTray.CheckedChanged += new System.EventHandler(this.chkShowDPDeviceIconInTray_CheckedChanged);
-			// 
-			// btnCheckUpdate
-			// 
-			this.btnCheckUpdate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-			this.btnCheckUpdate.Location = new System.Drawing.Point(158, 281);
-			this.btnCheckUpdate.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-			this.btnCheckUpdate.Name = "btnCheckUpdate";
-			this.btnCheckUpdate.Size = new System.Drawing.Size(101, 25);
-			this.btnCheckUpdate.TabIndex = 7;
-			this.btnCheckUpdate.Text = "Check for Update";
-			this.btnCheckUpdate.UseVisualStyleBackColor = true;
-			this.btnCheckUpdate.Click += new System.EventHandler(this.btnCheckUpdate_Click);
-			// 
+			//
 			// chkShowDisconnectedDevices
 			// 
 			this.chkShowDisconnectedDevices.AutoSize = true;
@@ -502,7 +489,7 @@
 			this.chkCloseToTray.Size = new System.Drawing.Size(88, 17);
 			this.chkCloseToTray.TabIndex = 3;
 			this.chkCloseToTray.Text = "Close to Tray";
-			this.toolTip1.SetToolTip(this.chkCloseToTray, "Closes Audio Switcher main window to the system tray");
+			this.toolTip1.SetToolTip(this.chkCloseToTray, "Minimize to system tray instead of closing when you click the X button");
 			this.chkCloseToTray.UseVisualStyleBackColor = true;
 			this.chkCloseToTray.CheckedChanged += new System.EventHandler(this.chkCloseToTray_CheckedChanged);
 			// 
@@ -515,8 +502,7 @@
 			this.chkDualSwitchMode.Size = new System.Drawing.Size(144, 17);
 			this.chkDualSwitchMode.TabIndex = 11;
 			this.chkDualSwitchMode.Text = "Enable dual switch mode";
-			this.toolTip1.SetToolTip(this.chkDualSwitchMode, "Whenever the Default Device is changed, also change the default communications de" +
-        "vice");
+			this.toolTip1.SetToolTip(this.chkDualSwitchMode, "When switching audio devices, also set as default communications device (for calls)");
 			this.chkDualSwitchMode.UseVisualStyleBackColor = true;
 			this.chkDualSwitchMode.CheckedChanged += new System.EventHandler(this.chkDualSwitchMode_CheckedChanged);
 			// 
@@ -529,7 +515,7 @@
 			this.chkAutoStartWithWindows.Size = new System.Drawing.Size(152, 17);
 			this.chkAutoStartWithWindows.TabIndex = 4;
 			this.chkAutoStartWithWindows.Text = "Start when Windows starts";
-			this.toolTip1.SetToolTip(this.chkAutoStartWithWindows, "Starts Audio Switcher when Windows starts");
+			this.toolTip1.SetToolTip(this.chkAutoStartWithWindows, "Automatically launch Audio Switcher when you log in to Windows");
 			this.chkAutoStartWithWindows.UseVisualStyleBackColor = true;
 			this.chkAutoStartWithWindows.CheckedChanged += new System.EventHandler(this.chkAutoStartWithWindows_CheckedChanged);
 			// 
@@ -542,7 +528,7 @@
 			this.chkStartMinimized.Size = new System.Drawing.Size(96, 17);
 			this.chkStartMinimized.TabIndex = 5;
 			this.chkStartMinimized.Text = "Start minimized";
-			this.toolTip1.SetToolTip(this.chkStartMinimized, "Hides the Main Window when started");
+			this.toolTip1.SetToolTip(this.chkStartMinimized, "Start in system tray without showing the main window");
 			this.chkStartMinimized.UseVisualStyleBackColor = true;
 			this.chkStartMinimized.CheckedChanged += new System.EventHandler(this.chkStartMinimized_CheckedChanged);
 			// 
@@ -555,7 +541,7 @@
 			this.chkDisableHotKeys.Size = new System.Drawing.Size(104, 17);
 			this.chkDisableHotKeys.TabIndex = 6;
 			this.chkDisableHotKeys.Text = "Disable hot keys";
-			this.toolTip1.SetToolTip(this.chkDisableHotKeys, "Globally disables hotkeys, good if you don\'t use this feature.");
+			this.toolTip1.SetToolTip(this.chkDisableHotKeys, "Temporarily disable all keyboard shortcuts for switching audio devices");
 			this.chkDisableHotKeys.UseVisualStyleBackColor = true;
 			this.chkDisableHotKeys.CheckedChanged += new System.EventHandler(this.chkDisableHotKeys_CheckedChanged);
 			// 
@@ -568,7 +554,7 @@
 			this.chkQuickSwitch.Size = new System.Drawing.Size(150, 17);
 			this.chkQuickSwitch.TabIndex = 7;
 			this.chkQuickSwitch.Text = "Enable quick switch mode";
-			this.toolTip1.SetToolTip(this.chkQuickSwitch, "Left click on the Tray Icon will cycle through favourite playback devices");
+			this.toolTip1.SetToolTip(this.chkQuickSwitch, "Single-click on tray icon to cycle through your favorite playback devices");
 			this.chkQuickSwitch.UseVisualStyleBackColor = true;
 			this.chkQuickSwitch.CheckedChanged += new System.EventHandler(this.chkQuickSwitch_CheckedChanged);
 			// 
@@ -707,8 +693,6 @@
 			this.tapAbout.Controls.Add(this.label3);
 			this.tapAbout.Controls.Add(this.linkLabel2);
 			this.tapAbout.Controls.Add(this.label6);
-			this.tapAbout.Controls.Add(this.linkLabel1);
-			this.tapAbout.Controls.Add(this.label4);
 			this.tapAbout.Controls.Add(this.btnTestError);
 			this.tapAbout.Controls.Add(this.label2);
 			this.tapAbout.Controls.Add(this.lblCopyright);
@@ -865,8 +849,7 @@
 			this.label2.Name = "label2";
 			this.label2.Size = new System.Drawing.Size(240, 39);
 			this.label2.TabIndex = 5;
-			this.label2.Text = "Audio Switcher is 100% free.\r\nYou can use it wherever and whenever you wish.\r\nIf " +
-    "you like the app, please donate :-)";
+			this.label2.Text = "Audio Switcher is free and open source.\r\nYou can use it wherever and whenever you wish.";
 			this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// lblCopyright
@@ -915,7 +898,6 @@
 			this.notifyIconStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripSeparator1,
             this.preferencesToolStripMenuItem,
-            this.updateAvailableToolStripMenuItem,
             this.exitToolStripMenuItem});
 			this.notifyIconStrip.Name = "notifyIconStrip";
 			this.notifyIconStrip.Size = new System.Drawing.Size(194, 76);
@@ -932,15 +914,7 @@
 			this.preferencesToolStripMenuItem.Size = new System.Drawing.Size(193, 22);
 			this.preferencesToolStripMenuItem.Text = "Open Preferences";
 			this.preferencesToolStripMenuItem.Click += new System.EventHandler(this.preferencesToolStripMenuItem_Click);
-			// 
-			// updateAvailableToolStripMenuItem
-			// 
-			this.updateAvailableToolStripMenuItem.BackColor = System.Drawing.Color.LightGoldenrodYellow;
-			this.updateAvailableToolStripMenuItem.Name = "updateAvailableToolStripMenuItem";
-			this.updateAvailableToolStripMenuItem.Size = new System.Drawing.Size(193, 22);
-			this.updateAvailableToolStripMenuItem.Text = "New Update Available!";
-			this.updateAvailableToolStripMenuItem.Click += new System.EventHandler(this.updateAvailableToolStripMenuItem_Click);
-			// 
+			//
 			// exitToolStripMenuItem
 			// 
 			this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
@@ -957,49 +931,20 @@
 			// 
 			this.statusStrip1.BackColor = System.Drawing.SystemColors.ControlLightLight;
 			this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.statusLabelUpdate,
-            this.toolStripStatusLabel1,
-            this.statusLabelDonate});
+            this.toolStripStatusLabel1});
 			this.statusStrip1.Location = new System.Drawing.Point(2, 340);
 			this.statusStrip1.Name = "statusStrip1";
 			this.statusStrip1.ShowItemToolTips = true;
 			this.statusStrip1.Size = new System.Drawing.Size(272, 22);
 			this.statusStrip1.TabIndex = 3;
 			this.statusStrip1.Text = "statusStrip1";
-			// 
-			// statusLabelUpdate
-			// 
-			this.statusLabelUpdate.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-			this.statusLabelUpdate.Font = new System.Drawing.Font("Segoe UI", 9F);
-			this.statusLabelUpdate.IsLink = true;
-			this.statusLabelUpdate.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline;
-			this.statusLabelUpdate.LinkColor = System.Drawing.Color.Red;
-			this.statusLabelUpdate.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
-			this.statusLabelUpdate.Name = "statusLabelUpdate";
-			this.statusLabelUpdate.Size = new System.Drawing.Size(99, 20);
-			this.statusLabelUpdate.Text = "Update Available!";
-			this.statusLabelUpdate.Click += new System.EventHandler(this.statusLabelUpdate_Click);
-			// 
+			//
 			// toolStripStatusLabel1
 			// 
 			this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
 			this.toolStripStatusLabel1.Size = new System.Drawing.Size(113, 17);
 			this.toolStripStatusLabel1.Spring = true;
-			// 
-			// statusLabelDonate
-			// 
-			this.statusLabelDonate.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-			this.statusLabelDonate.Font = new System.Drawing.Font("Segoe UI", 9F);
-			this.statusLabelDonate.IsLink = true;
-			this.statusLabelDonate.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline;
-			this.statusLabelDonate.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(255)))));
-			this.statusLabelDonate.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
-			this.statusLabelDonate.Name = "statusLabelDonate";
-			this.statusLabelDonate.Size = new System.Drawing.Size(45, 20);
-			this.statusLabelDonate.Text = "Donate";
-			this.statusLabelDonate.ToolTipText = "Donate via PayPal";
-			this.statusLabelDonate.Click += new System.EventHandler(this.statusLabelDonate_Click);
-			// 
+			//
 			// AudioSwitcher
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1022,7 +967,6 @@
 			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
 			this.Load += new System.EventHandler(this.Form1_Load);
 			this.ResizeEnd += new System.EventHandler(this.AudioSwitcher_ResizeEnd);
-			this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.AudioSwitcher_KeyDown);
 			this.playbackStrip.ResumeLayout(false);
 			this.tabControl1.ResumeLayout(false);
 			this.tapPlayback.ResumeLayout(false);
@@ -1106,7 +1050,6 @@
         private System.Windows.Forms.Button btnEditHotKey;
         private System.Windows.Forms.Button btnAddHotKey;
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Button btnCheckUpdate;
         private System.Windows.Forms.LinkLabel linkLabel2;
         private System.Windows.Forms.CheckBox chkShowDisconnectedDevices;
         private System.Windows.Forms.CheckBox chkShowDiabledDevices;
@@ -1118,19 +1061,16 @@
         private System.Windows.Forms.ToolStripMenuItem preferencesToolStripMenuItem;
         private System.Windows.Forms.Button btnClearAll;
         private System.Windows.Forms.StatusStrip statusStrip1;
-        private System.Windows.Forms.ToolStripStatusLabel statusLabelUpdate;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
-        private System.Windows.Forms.ToolStripStatusLabel statusLabelDonate;
         private System.Windows.Forms.DataGridViewTextBoxColumn deviceNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn hotKeyStringDataGridViewTextBoxColumn;
-        private System.Windows.Forms.ToolStripMenuItem updateAvailableToolStripMenuItem;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.LinkLabel twitterLink;
-        private System.Windows.Forms.CheckBox chkNotifyUpdates;
         private System.Windows.Forms.PictureBox openControlPanelPlayback;
         private System.Windows.Forms.PictureBox openControlPanelRecording;
 		private System.Windows.Forms.CheckBox chkShowUnknownDevicesInHotkeyList;
+		private System.Windows.Forms.CheckBox chkShowOsdNotification;
 	}
 }
 

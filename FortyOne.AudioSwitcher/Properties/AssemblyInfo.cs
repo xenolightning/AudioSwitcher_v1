@@ -7,11 +7,11 @@ using System.Runtime.InteropServices;
 // associated with an assembly.
 
 [assembly: AssemblyTitle("Audio Switcher")]
-[assembly: AssemblyDescription("Audio Switcher - GUI")]
+[assembly: AssemblyDescription("Simple audio device hotkey switcher for Windows")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Forty One Ltd.")]
+[assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("Audio Switcher")]
-[assembly: AssemblyCopyright("Copyright ©  2018")]
+[assembly: AssemblyCopyright("Copyright 2018-2026 - Fork of Audio Switcher by Sean Chapman")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -36,7 +36,7 @@ using System.Runtime.InteropServices;
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
 
-[assembly: AssemblyVersion("1.8.0.142")]
-[assembly: AssemblyFileVersion("1.8.0.142")]
-[assembly: AssemblyInformationalVersion("1.8.0.142")]
+[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyInformationalVersion("2.0.0")]
 [assembly: NeutralResourcesLanguage("")]

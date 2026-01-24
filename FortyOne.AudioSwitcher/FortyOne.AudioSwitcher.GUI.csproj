@@ -10,7 +10,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>FortyOne.AudioSwitcher</RootNamespace>
     <AssemblyName>AudioSwitcher</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
     <TargetFrameworkProfile>
@@ -104,7 +104,6 @@
     <Reference Include="System.Data" />
     <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Web.Services" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
@@ -114,12 +113,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AudioDeviceManager.cs" />
-    <Compile Include="ChangeLogForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ChangeLogForm.Designer.cs">
-      <DependentUpon>ChangeLogForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="Configuration\ConfigurationSettings.cs" />
     <Compile Include="Configuration\ConfigurationWriter.cs" />
     <Compile Include="AudioSwitcher.cs">
@@ -138,7 +131,6 @@
       <DependentUpon>ExceptionDisplayForm.cs</DependentUpon>
     </Compile>
     <Compile Include="FavouriteDeviceManager.cs" />
-    <Compile Include="Helpers\ConnectionHelper.cs" />
     <Compile Include="Helpers\ImageHelper.cs" />
     <Compile Include="HotKeyData\Enums.cs" />
     <Compile Include="HotKeyData\HotKey.cs" />
@@ -151,6 +143,9 @@
       <DependentUpon>HotKeyForm.cs</DependentUpon>
     </Compile>
     <Compile Include="IconExtractor.cs" />
+    <Compile Include="OsdNotificationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Controls\SplitButton.cs">
@@ -161,24 +156,9 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="UpdateForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UpdateForm.Designer.cs">
-      <DependentUpon>UpdateForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Web References\AudioSwitcherService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.map</DependentUpon>
-    </Compile>
     <Compile Include="WinFormExceptionHandler.cs" />
     <EmbeddedResource Include="AudioSwitcher.resx">
       <DependentUpon>AudioSwitcher.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ChangeLogForm.resx">
-      <DependentUpon>ChangeLogForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="ExceptionDisplayForm.resx">
@@ -199,10 +179,6 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UpdateForm.resx">
-      <DependentUpon>UpdateForm.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Icons\c.png" />
@@ -214,8 +190,6 @@
     <Content Include="Resources\112_Plus_Green_16x16_72.png" />
     <Content Include="Resources\112_RefreshArrow_Green_16x16_72.png" />
     <None Include="fortyone.snk" />
-    <None Include="Resources\AutoUpdater.exe" />
-    <Content Include="Resources\btn_donateCC_LG.png" />
     <Content Include="Resources\delete.png" />
     <Content Include="Resources\edit.png" />
     <None Include="app.config">
@@ -229,19 +203,10 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <None Include="Web References\AudioSwitcherService\AudioSwitcher.disco" />
     <EmbeddedResource Include="Resources\Music_Note_Double.ico" />
-    <None Include="Web References\AudioSwitcherService\AudioSwitcherVersionInfo.datasource">
-      <DependentUpon>Reference.map</DependentUpon>
-    </None>
-    <None Include="Web References\AudioSwitcherService\Reference.map">
-      <Generator>MSDiscoCodeGenerator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="Properties\DataSources\FourtyOne.AudioSwitcher.HotKeyData.HotKey.datasource" />
-    <None Include="Web References\AudioSwitcherService\AudioSwitcher.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
@@ -259,22 +224,6 @@
       <ProductName>Windows Installer 3.1</ProductName>
       <Install>true</Install>
     </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
-    <WebReferences Include="Web References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WebReferenceUrl Include="http://services.audioswit.ch/AudioSwitcher.asmx">
-      <UrlBehavior>Dynamic</UrlBehavior>
-      <RelPath>Web References\AudioSwitcherService\</RelPath>
-      <UpdateFromURL>http://services.audioswit.ch/AudioSwitcher.asmx</UpdateFromURL>
-      <ServiceLocationURL>
-      </ServiceLocationURL>
-      <CachedDynamicPropName>
-      </CachedDynamicPropName>
-      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>AudioSwitcher_AudioSwitcherService_AudioSwitcher</CachedSettingsPropName>
-    </WebReferenceUrl>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
