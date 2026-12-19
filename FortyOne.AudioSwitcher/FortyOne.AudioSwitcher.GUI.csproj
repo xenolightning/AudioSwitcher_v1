@@ -140,6 +140,7 @@
     <Compile Include="FavouriteDeviceManager.cs" />
     <Compile Include="Helpers\ConnectionHelper.cs" />
     <Compile Include="Helpers\ImageHelper.cs" />
+    <Compile Include="HotKeyData\EndpointResolver.cs" />
     <Compile Include="HotKeyData\Enums.cs" />
     <Compile Include="HotKeyData\HotKey.cs" />
     <Compile Include="HotKeyData\HotKeyManager.cs" />

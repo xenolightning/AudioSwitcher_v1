@@ -37,7 +37,16 @@ namespace FortyOne.AudioSwitcher.HotKeyData
 
         public IDevice Device
         {
-            get { return AudioDeviceManager.Controller.GetDevice(DeviceId); }
+            get
+            {
+                var dev = AudioDeviceManager.Controller.GetDevice(DeviceId);
+                if (dev == null)
+                {
+                    if (HotKeyManager.TryHealHotKey(this))
+                        dev = AudioDeviceManager.Controller.GetDevice(DeviceId);
+                }
+                return dev;
+            }
         }
 
         public string DeviceName

@@ -12,6 +12,7 @@ namespace FortyOne.AudioSwitcher.Configuration
         public const string SETTING_AUTOSTARTWITHWINDOWS = "AutoStartWithWindows";
         public const string SETTING_STARTMINIMIZED = "StartMinimized";
         public const string SETTING_HOTKEYS = "HotKeys";
+        public const string SETTING_HOTKEYDEVICEMAP = "HotKeyDeviceMap";
         public const string SETTING_FAVOURITEDEVICES = "FavouriteDevices";
         public const string SETTING_WINDOWWIDTH = "WindowWidth";
         public const string SETTING_WINDOWHEIGHT = "WindowHeight";
@@ -159,6 +160,17 @@ namespace FortyOne.AudioSwitcher.Configuration
             set { _configWriter.Set(SETTING_HOTKEYS, value); }
         }
 
+        public string HotKeyDeviceMap
+        {
+            get
+            {
+                return SettingExists(SETTING_HOTKEYDEVICEMAP)
+                    ? _configWriter.Get(SETTING_HOTKEYDEVICEMAP)
+                    : "";
+            }
+            set { _configWriter.Set(SETTING_HOTKEYDEVICEMAP, value ?? ""); }
+        }
+
         public bool CloseToTray
         {
             get { return Convert.ToBoolean(_configWriter.Get(SETTING_CLOSETOTRAY)); }
@@ -260,6 +272,9 @@ namespace FortyOne.AudioSwitcher.Configuration
             if (!SettingExists(SETTING_HOTKEYS))
                 HotKeys = "[]";
 
+            if (!SettingExists(SETTING_HOTKEYDEVICEMAP))
+                HotKeyDeviceMap = "";
+
             if (!SettingExists(SETTING_FAVOURITEDEVICES))
                 FavouriteDevices = "[]";
 
@@ -312,6 +327,7 @@ namespace FortyOne.AudioSwitcher.Configuration
             EnableQuickSwitch = otherSettings.EnableQuickSwitch;
             FavouriteDevices = otherSettings.FavouriteDevices;
             HotKeys = otherSettings.HotKeys;
+            HotKeyDeviceMap = otherSettings.HotKeyDeviceMap;
             PollForUpdates = otherSettings.PollForUpdates;
             ShowDisabledDevices = otherSettings.ShowDisabledDevices;
             ShowUnknownDevicesInHotkeyList = otherSettings.ShowUnknownDevicesInHotkeyList;

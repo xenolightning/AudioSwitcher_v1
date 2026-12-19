@@ -327,9 +327,17 @@ namespace FortyOne.AudioSwitcher
             Action refreshAction = () => { };
 
             if (e.Device.IsPlaybackDevice)
-                refreshAction = RefreshPlaybackDevices;
+                refreshAction = () =>
+                {
+                    HotKeyManager.ReconcileHotKeys();
+                    RefreshPlaybackDevices();
+                };
             else if (e.Device.IsCaptureDevice)
-                refreshAction = RefreshRecordingDevices;
+                refreshAction = () =>
+                {
+                    HotKeyManager.ReconcileHotKeys();
+                    RefreshRecordingDevices();
+                };
 
             if (InvokeRequired)
                 BeginInvoke(refreshAction);

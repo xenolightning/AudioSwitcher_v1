@@ -90,8 +90,25 @@ namespace FortyOne.AudioSwitcher
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (_mode == HotKeyFormMode.Normal && HotKeyManager.DuplicateHotKey(_hotkey))
+            if (_hotkey.DeviceId == Guid.Empty || _hotkey.Key == Keys.None)
                 return;
+
+            if (_mode == HotKeyFormMode.Normal)
+            {
+                var conflict = HotKeyManager.GetDuplicateHotKey(_hotkey);
+                if (conflict != null)
+                {
+                    if (conflict.Device == null && !EndpointResolver.EndpointExists(conflict.DeviceId))
+                    {
+                        HotKeyManager.DeleteHotKey(conflict);
+                    }
+                    else
+                    {
+                        errorProvider1.SetError(txtHotKey, "Duplicate Hot Key Detected");
+                        return;
+                    }
+                }
+            }
 
             if (_mode == HotKeyFormMode.Edit)
                 HotKeyManager.DeleteHotKey(_linkedHotKey);
@@ -137,8 +154,25 @@ namespace FortyOne.AudioSwitcher
 
             txtHotKey.Text = _hotkey.HotKeyString;
 
-            if (_mode != HotKeyFormMode.Edit && HotKeyManager.DuplicateHotKey(_hotkey))
-                errorProvider1.SetError(txtHotKey, "Duplicate Hot Key Detected");
+            if (_mode != HotKeyFormMode.Edit)
+            {
+                var conflict = HotKeyManager.GetDuplicateHotKey(_hotkey);
+                if (conflict != null)
+                {
+                    if (conflict.Device == null && !EndpointResolver.EndpointExists(conflict.DeviceId))
+                        errorProvider1.SetError(txtHotKey, "Hot Key belongs to a removed device (click Add to replace)");
+                    else
+                        errorProvider1.SetError(txtHotKey, "Duplicate Hot Key Detected");
+                }
+                else
+                {
+                    errorProvider1.SetError(txtHotKey, "");
+                }
+            }
+            else
+            {
+                errorProvider1.SetError(txtHotKey, "");
+            }
         }
 
         private void cmbDevices_SelectedIndexChanged(object sender, EventArgs e)
